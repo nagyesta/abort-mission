@@ -19,14 +19,14 @@ dependencies {
     implementation(project(":mission-control"))
     implementation(libs.slf4j.api)
     implementation(libs.cucumber.java)
-    implementation(libs.cucumber.junit)
+    implementation(libs.cucumber.junit.platform.engine)
     testImplementation(project(":boosters:testkit"))
     testImplementation(libs.spring.boot.starter)
     testImplementation(libs.spring.boot.starter.test)
     testImplementation(libs.bundles.logback)
     testImplementation(libs.cucumber.spring)
     testImplementation(libs.jupiter.core)
-    testImplementation(libs.jupiter.vintage.engine)
+    testImplementation(libs.jupiter.platform.suite)
     testImplementation(libs.jupiter.platform.testkit)
     constraints {
         testImplementation(libs.bundles.spring.test)
@@ -35,8 +35,7 @@ dependencies {
 
 licensee {
     allow("Apache-2.0")
-    allow("EPL-1.0")
-    allow("BSD-2-Clause")
+    allow("EPL-2.0")
     allowUrl("https://www.opensource.org/licenses/mit-license")
     allowUrl("https://opensource.org/license/mit")
 }

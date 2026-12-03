@@ -6,7 +6,7 @@ import com.github.nagyesta.abortmission.core.AbortMissionGlobalConfiguration;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
-import org.junit.AssumptionViolatedException;
+import org.opentest4j.TestAbortedException;
 
 import java.util.Collections;
 import java.util.Map;
@@ -21,8 +21,8 @@ public class AbortMissionHook extends LaunchAbortHook {
     protected Map<String, Consumer<AbortMissionCommandOps>> defineOutline() {
         return Collections.singletonMap(SHARED_CONTEXT, ops -> ops
                 .registerHealthCheck(percentageBasedEvaluator(scenarioUriMatcher("classpath:([a-z]+/)+ParachuteDrop\\.feature"))
-                .abortThreshold(1)
-                .build()));
+                        .abortThreshold(1)
+                        .build()));
     }
 
     @Override
@@ -44,6 +44,6 @@ public class AbortMissionHook extends LaunchAbortHook {
 
     @Override
     protected void doAbort() {
-        throw new AssumptionViolatedException("Aborting as the launch failure threshold is reached.");
+        throw new TestAbortedException("Aborting as the launch failure threshold is reached.");
     }
 }

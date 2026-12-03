@@ -1,11 +1,10 @@
 package com.github.nagyesta.abortmission.booster.cucumber.staticfire;
 
-import io.cucumber.junit.Cucumber;
-import io.cucumber.junit.CucumberOptions;
-import org.junit.runner.RunWith;
-
-@RunWith(Cucumber.class)
-@CucumberOptions(glue = "com.github.nagyesta.abortmission.booster.cucumber.staticfire",
-        plugin = "com.github.nagyesta.abortmission.booster.cucumber.AbortMissionPlugin")
+//@Suite
+//@IncludeEngines("cucumber")
+//@SelectClasspathResource("com/github/nagyesta/abortmission/booster/cucumber/staticfire/StaticFireCenterCoreOnly.feature")
+//@SelectClasspathResource("com/github/nagyesta/abortmission/booster/cucumber/staticfire/StaticFireHeavy.feature")
+//@ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "com.github.nagyesta.abortmission.booster.cucumber.staticfire")
+//@ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value = "com.github.nagyesta.abortmission.booster.cucumber.AbortMissionPlugin")
 public class StaticFireTestContext {
 }

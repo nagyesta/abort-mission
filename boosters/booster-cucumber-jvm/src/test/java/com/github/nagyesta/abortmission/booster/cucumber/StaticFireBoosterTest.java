@@ -1,10 +1,10 @@
 package com.github.nagyesta.abortmission.booster.cucumber;
 
-import com.github.nagyesta.abortmission.booster.cucumber.staticfire.StaticFireTestContext;
 import com.github.nagyesta.abortmission.core.AbortMissionGlobalConfiguration;
 import com.github.nagyesta.abortmission.core.MissionControl;
 import com.github.nagyesta.abortmission.core.telemetry.StageResult;
 import com.github.nagyesta.abortmission.core.telemetry.StageTimeMeasurement;
+import io.cucumber.junit.platform.engine.CucumberTestEngine;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -18,20 +18,22 @@ import java.util.stream.Stream;
 
 import static com.github.nagyesta.abortmission.testkit.LaunchEvaluationUtil.*;
 import static com.github.nagyesta.abortmission.testkit.spring.StaticFireTestAssets.*;
+import static io.cucumber.junit.platform.engine.Constants.GLUE_PROPERTY_NAME;
+import static io.cucumber.junit.platform.engine.Constants.PLUGIN_PROPERTY_NAME;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertIterableEquals;
-import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClass;
+import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClasspathResource;
 
 class StaticFireBoosterTest {
 
-    private static final String CENTER_RESOURCE =
-            "classpath:com/github/nagyesta/abortmission/booster/cucumber/staticfire/StaticFireCenterCoreOnly.feature";
-    private static final String HEAVY_RESOURCE =
-            "classpath:com/github/nagyesta/abortmission/booster/cucumber/staticfire/StaticFireHeavy.feature";
+    private static final String CORE_PATH = "com/github/nagyesta/abortmission/booster/cucumber/staticfire/StaticFireCenterCoreOnly.feature";
+    private static final String CORE_RESOURCE = "classpath:" + CORE_PATH;
+    private static final String HEAVY_PATH = "com/github/nagyesta/abortmission/booster/cucumber/staticfire/StaticFireHeavy.feature";
+    private static final String HEAVY_RESOURCE = "classpath:" + HEAVY_PATH;
     private static final int FIRST_LINE_OF_EXAMPLES_SIDE = 12;
     private static final int LAST_LINE_OF_EXAMPLES_SIDE = 511;
     private static final List<String> EXPECTED_CENTER_DISPLAY_NAMES = List
-            .of("StaticFire_1 Center core static fire is burning (" + CENTER_RESOURCE + ":10)");
+            .of("StaticFire_1 Center core static fire is burning (" + CORE_RESOURCE + ":10)");
     private static final List<String> EXPECTED_SIDE_DISPLAY_NAMES = Stream.of(
                     IntStream.rangeClosed(FIRST_LINE_OF_EXAMPLES_SIDE, LAST_LINE_OF_EXAMPLES_SIDE)
                             .mapToObj(i -> "StaticFire_3 Side booster static fire is burning (" + HEAVY_RESOURCE + ":" + i + ")"),
@@ -46,8 +48,10 @@ class StaticFireBoosterTest {
     void testAssumption() {
         AbortMissionGlobalConfiguration.shared().setStackTraceFilter(e -> !e.getClassName().contains("org.springframework"));
         EngineTestKit
-                .engine("junit-vintage")
-                .selectors(selectClass(StaticFireTestContext.class))
+                .engine(new CucumberTestEngine())
+                .selectors(selectClasspathResource(CORE_PATH), selectClasspathResource(HEAVY_PATH))
+                .configurationParameter(PLUGIN_PROPERTY_NAME, "com.github.nagyesta.abortmission.booster.cucumber.AbortMissionPlugin")
+                .configurationParameter(GLUE_PROPERTY_NAME, "com.github.nagyesta.abortmission.booster.cucumber.staticfire")
                 .execute()
                 .testEvents()
                 .assertStatistics(stats -> stats

@@ -60,7 +60,7 @@ tasks.processResources.get().finalizedBy(copyLegalDocs)
 
 node {
     download.set(true)
-    version.set("24.11.1")
+    version.set("26.14.0")
     nodeProjectDir.set(file("${project.projectDir}/node"))
 }
 
@@ -108,7 +108,6 @@ tasks.register<NpxTask>("processTemplates") {
     })
     outputs.dir(layout.buildDirectory.dir("html-view").get().asFile)
     outputs.dir(layout.buildDirectory.dir("resources/main/templates/html").get().asFile)
-    outputs.file(layout.buildDirectory.dir("resources/main/META-INF/nodejs-dependency-licenses.csv").get().asFile)
     command = "grunt"
     args.set(listOf())
     dependsOn(tasks.named("javascriptTest"))

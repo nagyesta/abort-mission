@@ -1,12 +1,16 @@
 package com.github.nagyesta.abortmission.booster.cucumber.parachute;
 
-import io.cucumber.junit.Cucumber;
-import io.cucumber.junit.CucumberOptions;
 import io.cucumber.spring.CucumberContextConfiguration;
-import org.junit.runner.RunWith;
+import org.springframework.context.annotation.Configuration;
 
 @CucumberContextConfiguration
-@RunWith(Cucumber.class)
-@CucumberOptions(glue = "com.github.nagyesta.abortmission.booster.cucumber.parachute")
+//@Suite
+//@IncludeEngines("cucumber")
+//@SelectClasspathResource("com/github/nagyesta/abortmission/booster/cucumber/parachute/ParachuteDrop.feature")
+//@ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "com.github.nagyesta.abortmission.booster.cucumber.parachute")
 public class ParachuteTestContext {
+
+    @Configuration
+    static class NoOpConfig {
+    }
 }

@@ -1,10 +1,15 @@
 package com.github.nagyesta.abortmission.booster.cucumber.fueltank;
 
-import io.cucumber.junit.Cucumber;
 import io.cucumber.spring.CucumberContextConfiguration;
-import org.junit.runner.RunWith;
+import org.springframework.context.annotation.Configuration;
 
 @CucumberContextConfiguration
-@RunWith(Cucumber.class)
+//@Suite
+//@IncludeEngines("cucumber")
+//@SelectClasspathResource("com/github/nagyesta/abortmission/booster/cucumber/fueltank/FuelTank.feature")
 public class FuelTankTestContext {
+
+    @Configuration
+    static class NoOpConfig {
+    }
 }

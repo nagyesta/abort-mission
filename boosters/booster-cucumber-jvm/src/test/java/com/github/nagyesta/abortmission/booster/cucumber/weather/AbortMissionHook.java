@@ -6,7 +6,7 @@ import com.github.nagyesta.abortmission.core.AbortMissionGlobalConfiguration;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
-import org.junit.AssumptionViolatedException;
+import org.opentest4j.TestAbortedException;
 
 import java.util.Collections;
 import java.util.Map;
@@ -51,6 +51,6 @@ public class AbortMissionHook extends LaunchAbortHook {
 
     @Override
     protected void doAbort() {
-        throw new AssumptionViolatedException("Aborting as the launch failure threshold is reached.");
+        throw new TestAbortedException("Aborting as the launch failure threshold is reached.");
     }
 }
