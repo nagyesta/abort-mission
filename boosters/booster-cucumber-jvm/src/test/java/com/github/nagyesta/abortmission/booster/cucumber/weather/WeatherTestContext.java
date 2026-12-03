@@ -1,10 +1,10 @@
 package com.github.nagyesta.abortmission.booster.cucumber.weather;
 
-import io.cucumber.junit.Cucumber;
 import io.cucumber.spring.CucumberContextConfiguration;
-import org.junit.runner.RunWith;
 
 @CucumberContextConfiguration
-@RunWith(Cucumber.class)
+//@Suite
+//@IncludeEngines("cucumber")
+//@SelectClasspathResource("com/github/nagyesta/abortmission/booster/cucumber/weather/weather.feature")
 public class WeatherTestContext {
 }

@@ -67,6 +67,7 @@ junit = { module = "junit:junit", version.ref = "junit4" }
 jupiter-api = { module = "org.junit.jupiter:junit-jupiter-api", version.ref = "jupiter" }
 jupiter-core = { module = "org.junit.jupiter:junit-jupiter", version.ref = "jupiter" }
 jupiter-vintage-engine = { module = "org.junit.vintage:junit-vintage-engine", version.ref = "jupiter" }
+jupiter-platform-suite = { module = "org.junit.platform:junit-platform-suite", version.ref = "jupiterPlatform" }
 jupiter-platform-testkit = { module = "org.junit.platform:junit-platform-testkit", version.ref = "jupiterPlatform" }
 jupiter-platform-reporting = { module = "org.junit.platform:junit-platform-reporting", version.ref = "jupiterPlatform" }
 
@@ -75,7 +76,7 @@ mockito-core = { module = "org.mockito:mockito-core", version.ref = "mockitoCore
 testng = { module = "org.testng:testng", version.ref = "testNg" }
 
 cucumber-java = { module = "io.cucumber:cucumber-java", version.ref = "cucumber" }
-cucumber-junit = { module = "io.cucumber:cucumber-junit", version.ref = "cucumber" }
+cucumber-junit-platform-engine = { module = "io.cucumber:cucumber-junit-platform-engine", version.ref = "cucumber" }
 cucumber-spring = { module = "io.cucumber:cucumber-spring", version.ref = "cucumber" }
 
 [bundles]

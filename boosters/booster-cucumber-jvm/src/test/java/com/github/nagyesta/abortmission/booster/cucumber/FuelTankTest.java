@@ -1,7 +1,7 @@
 package com.github.nagyesta.abortmission.booster.cucumber;
 
-import com.github.nagyesta.abortmission.booster.cucumber.fueltank.FuelTankTestContext;
 import com.github.nagyesta.abortmission.core.MissionControl;
+import io.cucumber.junit.platform.engine.CucumberTestEngine;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -12,15 +12,17 @@ import java.util.stream.IntStream;
 
 import static com.github.nagyesta.abortmission.testkit.LaunchEvaluationUtil.*;
 import static com.github.nagyesta.abortmission.testkit.vanilla.FuelTankTestAssets.*;
+import static io.cucumber.junit.platform.engine.Constants.GLUE_PROPERTY_NAME;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertIterableEquals;
-import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClass;
+import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClasspathResource;
 
 class FuelTankTest {
 
     private static final int FIRST_LINE_OF_EXAMPLES = 14;
     private static final int LAST_LINE_OF_EXAMPLES = 18;
-    private static final String RESOURCE = "classpath:com/github/nagyesta/abortmission/booster/cucumber/fueltank/FuelTank.feature";
+    private static final String RESOURCE_PATH = "com/github/nagyesta/abortmission/booster/cucumber/fueltank/FuelTank.feature";
+    private static final String RESOURCE = "classpath:" + RESOURCE_PATH;
     private static final List<String> EXPECTED_DISPLAY_NAMES = IntStream.rangeClosed(FIRST_LINE_OF_EXAMPLES, LAST_LINE_OF_EXAMPLES)
             .mapToObj(i -> "Fuel_1 Fuel tank should fill (" + RESOURCE + ":" + i + ")")
             .toList();
@@ -30,8 +32,9 @@ class FuelTankTest {
     @SuppressWarnings("checkstyle:MagicNumber")
     void testAssumption() {
         EngineTestKit
-                .engine("junit-vintage")
-                .selectors(selectClass(FuelTankTestContext.class))
+                .engine(new CucumberTestEngine())
+                .selectors(selectClasspathResource(RESOURCE_PATH))
+                .configurationParameter(GLUE_PROPERTY_NAME, "com.github.nagyesta.abortmission.booster.cucumber.fueltank")
                 .execute()
                 .testEvents()
                 .assertStatistics(stats -> stats
